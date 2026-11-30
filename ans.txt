@@ -1,0 +1,17 @@
+ Exercise 1: Spawning a Child Process (fork())
+In this task, I wrote a C program that calls fork() to duplicate the running process into a parent and a child. To tell them apart, the code checks what fork() returns: if it gets 0, we are inside the child process; if it gets a positive number, we are in the parent. Both then print out their own PIDs so we can see they are two separate processes.
+
+Exercise 2 : Running Tasks in the Background
+Instead of letting a command freeze the terminal until it finishes, I ran sleep 300 &. Adding & at the end pushes the command to the background and gives me my terminal prompt right back. Afterwards, I used jobs to check on the background tasks I currently have running.
+
+Exercise 3: Finding and Killing Processes
+To stop a running task, I first searched for its PID using ps aux | grep sleep. Once I grabbed the ID, I sent it a terminate signal with kill <PID>. Finally, I ran ps one more time just to make sure the process was actually killed and no longer running.
+
+Exercise 4: Pausing and Resuming Execution
+Here I tested controlling a process without completely terminating it. Using kill -STOP <PID> freezes the process in place, and running kill -CONT <PID> wakes it back up to continue running—basically acting like a pause and play button for terminal processes.
+
+Exercise 5: How the Linker Works
+For this part, I split my code into two C files—the first file holds the actual hello() function, and the second file calls it. When compiling them together with gcc file1.c file2.c -o output_program, the linker is what connects that function call to its definition in the other file. If I edit either file later, I have to recompile so the linker can stitch the updated code back together into a working executable.
+
+Exercise 6 : How the Loader Works
+After compiling a basic C program that prints text, I ran ldd simple_program to see which shared libraries (like libc.so) the program relies on. This demonstrates the loader's job: whenever we launch a program, the loader pulls the executable into memory and attaches all the dynamic libraries it needs before it starts running.
